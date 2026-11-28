@@ -580,7 +580,6 @@ pub const VIPS_E_Z0: f64 = 100.0;
 pub const VIPS_D3250_X0: f64 = 105.659;
 pub const VIPS_D3250_Y0: f64 = 100.0;
 pub const VIPS_D3250_Z0: f64 = 45.8501;
-pub const VIPS_UHDR_TO_SCRGB: f64 = 2.5375;
 pub const VIPS_META_IPCT_NAME: &[u8; 10] = b"iptc-data\0";
 pub const VIPS_EXEEXT: &[u8; 1] = b"\0";
 pub const VIPS_VECTOR_SOURCE_MAX: u32 = 10;
@@ -1832,6 +1831,41 @@ unsafe extern "C" {
         string: *mut core::ffi::c_char,
         size: core::ffi::c_int,
     ) -> *const core::ffi::c_char;
+}
+unsafe extern "C" {
+    pub fn vips__token_must(
+        buffer: *const core::ffi::c_char,
+        token: *mut VipsToken,
+        string: *mut core::ffi::c_char,
+        size: core::ffi::c_int,
+    ) -> *const core::ffi::c_char;
+}
+unsafe extern "C" {
+    pub fn vips__token_need(
+        buffer: *const core::ffi::c_char,
+        need_token: VipsToken,
+        string: *mut core::ffi::c_char,
+        size: core::ffi::c_int,
+    ) -> *const core::ffi::c_char;
+}
+unsafe extern "C" {
+    pub fn vips__token_segment(
+        p: *const core::ffi::c_char,
+        token: *mut VipsToken,
+        string: *mut core::ffi::c_char,
+        size: core::ffi::c_int,
+    ) -> *const core::ffi::c_char;
+}
+unsafe extern "C" {
+    pub fn vips__token_segment_need(
+        p: *const core::ffi::c_char,
+        need_token: VipsToken,
+        string: *mut core::ffi::c_char,
+        size: core::ffi::c_int,
+    ) -> *const core::ffi::c_char;
+}
+unsafe extern "C" {
+    pub fn vips__find_rightmost_brackets(p: *const core::ffi::c_char) -> *const core::ffi::c_char;
 }
 unsafe extern "C" {
     pub fn vips_ispoweroftwo(p: core::ffi::c_int) -> core::ffi::c_int;
@@ -5173,7 +5207,9 @@ pub enum VipsForeignSaveable {
     VIPS_FOREIGN_SAVEABLE_RGB = 2,
     VIPS_FOREIGN_SAVEABLE_CMYK = 4,
     VIPS_FOREIGN_SAVEABLE_ALPHA = 8,
-    VIPS_FOREIGN_SAVEABLE_ALL = 15,
+    VIPS_FOREIGN_SAVEABLE_CICP = 16,
+    VIPS_FOREIGN_SAVEABLE_scRGB = 32,
+    VIPS_FOREIGN_SAVEABLE_ALL = 63,
 }
 #[repr(u32)]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
@@ -8388,6 +8424,9 @@ unsafe extern "C" {
 }
 unsafe extern "C" {
     pub fn vips_uhdr2scRGB(in_: *mut VipsImage, out: *mut *mut VipsImage, ...) -> core::ffi::c_int;
+}
+unsafe extern "C" {
+    pub fn vips_UHDR2scRGB(in_: *mut VipsImage, out: *mut *mut VipsImage, ...) -> core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn vips_CICP2scRGB(in_: *mut VipsImage, out: *mut *mut VipsImage, ...) -> core::ffi::c_int;

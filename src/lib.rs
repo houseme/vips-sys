@@ -15,7 +15,7 @@
 #![allow(non_upper_case_globals, non_camel_case_types, non_snake_case)]
 #![allow(clippy::missing_safety_doc)]
 
-/// Pregenerated declarations from libvips 8.19.0-rc1. Callers must ensure that each
+/// Pregenerated declarations from libvips 8.19.0-rc4. Callers must ensure that each
 /// symbol they use exists in the linked library; newer APIs need newer libvips.
 #[cfg(not(feature = "bindgen"))]
 #[allow(clippy::all)]
@@ -31,6 +31,18 @@ mod ffi {
 }
 
 pub use ffi::*;
+
+// Bindgen omits these C macros because their expressions reference enum members.
+/// Mask of all native saver capabilities (libvips 8.19.0-rc4+).
+#[cfg(feature = "v8_19")]
+pub const VIPS_FOREIGN_SAVEABLE_ALL_MASK: u32 =
+    VipsForeignSaveable::VIPS_FOREIGN_SAVEABLE_ALL as u32;
+/// Mask of all native saver codings (libvips 8.19.0-rc4+).
+#[cfg(feature = "v8_19")]
+pub const VIPS_FOREIGN_CODING_ALL_MASK: u32 = VipsForeignCoding::VIPS_FOREIGN_CODING_ALL as u32;
+/// Mask of all native metadata retention flags (libvips 8.19.0-rc4+).
+#[cfg(feature = "v8_19")]
+pub const VIPS_FOREIGN_KEEP_ALL_MASK: u32 = VipsForeignKeep::VIPS_FOREIGN_KEEP_ALL as u32;
 
 // These must hold even for no-link Windows CI builds.
 const _: () = {

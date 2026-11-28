@@ -9,6 +9,30 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-29
+
+Prepared in Git. Package publication is deferred.
+
+### Changed
+
+- Pin the libvips vendor source and native CI to **8.19.0-rc4** at
+  `eef6e64bb3d956be6c3757873fa3e0631b65cd3e`. The latest stable release is 8.18.8.
+- **Breaking** — follow upstream removal of `VIPS_UHDR_TO_SCRGB`. RC4 normalizes
+  HDR reference white to 203 nits for PQ/HLG conversion. The old scaling constant
+  is obsolete. Saver capability flags now include CICP and scRGB, with ALL = 63.
+- Include the existing dependency refresh to `cc` 1.12.0 and its lockfile updates.
+
+### Added
+
+- `vips_UHDR2scRGB` plus five exported double-underscore token helpers from the
+  public headers. The legacy `vips_uhdr2scRGB` declaration remains available.
+  Pregenerated function coverage grows from 1,175 to 1,181 declarations.
+- Three `VIPS_FOREIGN_*_ALL_MASK` constants under `v8_19`, which bindgen omits
+  when C macros reference enum members.
+- Binding refresh requires an explicit `--allow-removed-constant` approval for
+  reviewed upstream constant removals, while preserving every previous function.
+- An updated API/merged-PR review, including CICP and QOI limitations in RC4.
+
 ## [0.4.0] - 2026-11-07
 
 Prepared in Git for coordinated testing. Package publication is deferred.
