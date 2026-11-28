@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 Prepared in Git. Package publication is deferred.
 
+- macOS CI includes installed Homebrew dependency pkg-config directories and
+  checks complete native discovery before Cargo compilation.
+
 ### Changed
 
 - Pin the libvips vendor source and native CI to **8.19.0-rc4** at
