@@ -1,6 +1,6 @@
 [package]
 name = "vips-sys"
-version = "0.5.0"
+version = "0.5.1"
 authors = ["elbaro <elbaro@github>", "houseme <housemecn@gmail.com"]
 edition = "2024"
 resolver = "3"
@@ -30,7 +30,7 @@ dynamic = []
 helpers = []
 # Require headers/library support for the APIs introduced in libvips 8.18.
 v8_18 = []
-# Opt in to the API available in libvips 8.19.0-rc4 and later.
+# Opt in to the API available in libvips 8.19.0 and later.
 v8_19 = ["v8_18"]
 
 [build-dependencies]

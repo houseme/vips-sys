@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-19
+
+### Changed
+
+- Pin the vendor submodule and native CI to libvips **8.19.0** at
+  `137905684a6826c2a52430a5e513f87f52c524a6`.
+- Verify regenerated bindings against the stable headers. The 1,181 function
+  declarations and public headers match 8.19.0-rc4.
+- Native camera RAW decoding defaults to 16-bit output. Callers can set the
+  existing `bitdepth` option to 8 for byte-sized output.
+  [Upstream #5357](https://github.com/libvips/libvips/pull/5357)
+
 ## [0.5.0] - 2026-11-29
 
 Prepared in Git. Package publication is deferred.
