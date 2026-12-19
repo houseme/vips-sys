@@ -1,6 +1,6 @@
 [package]
 name = "vips-sys"
-version = "0.5.1"
+version = "0.6.0"
 authors = ["elbaro <elbaro@github>", "houseme <housemecn@gmail.com"]
 edition = "2024"
 resolver = "3"

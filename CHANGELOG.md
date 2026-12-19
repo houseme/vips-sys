@@ -9,6 +9,37 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-19
+
+This crates.io release includes the libvips 8.19 work recorded in the
+0.4.0, 0.5.0 and 0.5.1 development entries below.
+
+### Added
+
+- Opt-in `v8_19` feature and 25 new native function declarations since 0.3.0,
+  bringing the pregenerated API to 1,181 declarations. This includes QOI,
+  CICP/scRGB and UltraHDR conversion, luminance percentiles, image loop/blob
+  metadata, drawable images and region blending.
+- Expose CICP enums and CICP/CLLI metadata constants, specific-point cropping,
+  non-separable blend modes and the `VIPS_FOREIGN_*_ALL_MASK` constants.
+- Test the pinned native 8.19 build alongside the system-library, Windows vcpkg,
+  header-free stub and static vendor configurations.
+
+### Changed
+
+- Pin the vendor source and binding reference to stable libvips **8.19.0**
+  (`137905684a6826c2a52430a5e513f87f52c524a6`).
+- Native RAW decoding defaults to 16-bit output with libvips 8.19.0. Set the
+  existing `bitdepth` argument explicitly when 8-bit output is required.
+- Bindings follow the removal of `VIPS_UHDR_TO_SCRGB` from upstream headers
+  after HDR reference-white normalization. Saver capability flags include
+  CICP and scRGB. The legacy `vips_uhdr2scRGB` entry point is retained.
+
+### Fixed
+
+- Validate the installed native version before enabling version-specific APIs.
+- Include Homebrew dependency metadata directories in macOS CI discovery.
+
 ## [0.5.1] - 2026-12-19
 
 ### Changed

@@ -33,13 +33,12 @@
 `v8_18` feature 请求 libvips 8.18+ 的链接探测。默认预生成文件也包含较新声明，
 但声明不代表旧系统库具有相应符号，使用前必须满足各 API 的版本要求。
 
-0.5.1 开发版本的子模块固定至 **8.19.0 正式版**。
+0.6.0 的子模块固定至 **libvips 8.19.0 正式版**。
 `v8_19` feature 包含 `v8_18`，要求原生 libvips 8.19+。
 预生成绑定共有 1,181 个函数，正式版与 RC4 的公开头文件一致。
-0.5.1 本次仅在 Git 准备；下方 crates.io 示例对应已发布的 0.3.0。
 详见 [API 与合并 PR 核查](docs/upstream-review-2026-12-19.md)。
 
-上游调整 HDR 参考白点后移除了 `VIPS_UHDR_TO_SCRGB`，0.5.0 同步这一 API 删除。
+上游调整 HDR 参考白点后移除了 `VIPS_UHDR_TO_SCRGB`，0.6.0 同步这一 API 删除。
 `v8_19` 面向 8.19.0 及后续版本，并提供 `VIPS_FOREIGN_*_ALL_MASK` 宏常量。
 
 ## 安装
@@ -94,7 +93,7 @@ MSVC 探测跟随 Cargo 目标环境，支持交叉编译时选择目标头文�
 
 ```toml
 [dependencies]
-vips-sys = { version = "0.3.0", features = ["helpers"] }
+vips-sys = { version = "0.6.0", features = ["helpers"] }
 ```
 
 ### Features
@@ -120,7 +119,7 @@ cargo test --features helpers,stub
 ### 静态链接
 
 ```toml
-vips-sys = { version = "0.3.0", features = ["static"] }
+vips-sys = { version = "0.6.0", features = ["static"] }
 ```
 
 ```bash

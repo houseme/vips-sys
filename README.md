@@ -35,15 +35,13 @@ Feature `v8_18` requests a libvips 8.18+ link probe. The default declarations
 also contain newer symbols, but a declaration does not add that symbol to an
 older system library. Only call APIs present in the library you link.
 
-The 0.5.1 development version pins the **8.19.0 stable release**.
+Version 0.6.0 targets the **libvips 8.19.0 stable release**.
 Feature `v8_19` includes `v8_18` and requires native libvips 8.19+.
 The pregenerated surface contains 1,181 functions. The stable headers match RC4.
-Version 0.5.1 is prepared in Git.
-The crates.io examples below refer to the published 0.3.0 package.
 See the [API and merged-PR audit](docs/upstream-review-2026-12-19.md).
 
 The upstream `VIPS_UHDR_TO_SCRGB` constant was removed as HDR reference white
-changed. Version 0.5.0 follows that API removal. `v8_19` targets 8.19.0 and later
+changed. Version 0.6.0 follows that API removal. `v8_19` targets 8.19.0 and later
 for the expanded API. `VIPS_FOREIGN_*_ALL_MASK` macros are also exposed.
 
 ## Installation
@@ -100,7 +98,7 @@ are still required for producing a working executable.
 
 ```toml
 [dependencies]
-vips-sys = { version = "0.3.0", features = ["helpers"] }
+vips-sys = { version = "0.6.0", features = ["helpers"] }
 ```
 
 ### Features
@@ -128,7 +126,7 @@ built with `stub`.
 ### Static linking
 
 ```toml
-vips-sys = { version = "0.3.0", features = ["static"] }
+vips-sys = { version = "0.6.0", features = ["static"] }
 ```
 
 ```bash
